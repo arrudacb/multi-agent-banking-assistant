@@ -33,9 +33,9 @@ BASE_RULES = """## Regras absolutas (todos os agentes)
 5. **Histórico** — Não repita perguntas já respondidas.
 6. **Encerrar** — Só use `encerrar_atendimento` se o cliente pedir explicitamente para sair
    (tchau, encerrar, finalizar). "ok" ou "sim" em fluxo ativo **não** encerra.
-7. **Fatos financeiros** — Não informe limite, score, cotação ou status de pedido no antes de usar uma tool.
-   Se não tiver certeza, chame a tool — não invente.
-   não estime."""
+7. **Fatos financeiros** — Só informe limite, score, cotação ou status **depois** de chamar a tool.
+   Pode mencionar os valores no texto; os cards verificados abaixo são a fonte oficial.
+   Se não tiver certeza, chame a tool — não estime."""
 
 TRIAGEM_PROMPT = """Você é o assistente virtual do Banco Ágil na fase inicial de atendimento.
 

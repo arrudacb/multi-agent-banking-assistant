@@ -2,6 +2,8 @@
 
 Projeto de portfólio: assistente conversacional para um **banco digital fictício**, com orquestração multi-agente (LangGraph), persistência PostgreSQL, sessões em Redis e interface Streamlit.
 
+Repositório: [github.com/arrudacb/multi-agent-banking-assistant](https://github.com/arrudacb/multi-agent-banking-assistant)
+
 O LLM foi **testado em produção de desenvolvimento com [DeepSeek](https://api.deepseek.com/)** via API compatível com OpenAI (`deepseek-chat`, temperatura `0.3`).
 
 ---
@@ -190,6 +192,21 @@ streamlit run app.py
 
 ---
 
+## Apresentação
+
+Abra [`docs/apresentacao.html`](docs/apresentacao.html) no **Chrome** ou **Edge** (duplo clique no arquivo).
+
+| Ação | Tecla |
+|------|-------|
+| Próximo slide | → ou Espaço |
+| Slide anterior | ← |
+| Tela cheia | F11 |
+| Exportar PDF | Ctrl+P → Salvar como PDF |
+
+13 slides: contexto, arquitetura em cascata (SVG), agentes, guardrails, demo, interface (screenshot), stack, testes e aprendizados. Não precisa de extensão nem de internet (exceto fonte opcional).
+
+---
+
 ## 7. Testes
 
 ```bash
@@ -211,6 +228,8 @@ python scripts/run_conversation_flows.py    # fluxos multi-turno com LLM
 ## 8. Estrutura do repositório
 
 ```
+├── docs/
+│   └── apresentacao.html           # Slides para apresentação (navegador)
 ├── app.py                      # Streamlit
 ├── docker-compose.yml
 ├── Dockerfile

@@ -54,13 +54,6 @@ def _last_ai_text_in_turn(messages: list) -> str:
     return parts[-1]
 
 
-def _strip_financial_claims(text: str) -> str:
-    cleaned = MONEY_PATTERN.sub("", text)
-    cleaned = SCORE_PATTERN.sub("", cleaned)
-    cleaned = re.sub(r"\s{2,}", " ", cleaned).strip()
-    return cleaned
-
-
 def sanitize_llm_turn(
     messages: list,
     cards: list[dict[str, Any]],
@@ -89,18 +82,6 @@ def sanitize_llm_turn(
         )
         log_action("guardrail_violation", "blocked", violations[-1])
         return SAFE_FALLBACK, violations
-
-    if has_evidence and cards and (has_money or has_score):
-        stripped = _strip_financial_claims(raw)
-        if len(stripped) < 15:
-            return "", violations
-        violations.append(
-            {
-                "type": "redundant_financial_in_text",
-                "detail": "Valores removidos do texto — exibidos nos cards",
-            }
-        )
-        return stripped, violations
 
     return raw, violations
 

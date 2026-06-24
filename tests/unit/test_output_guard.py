@@ -71,7 +71,7 @@ class TestOutputGuard:
         assert text == SAFE_FALLBACK
         assert violations[0]["type"] == "ungrounded_financial_claim"
 
-    def test_strips_redundant_money_when_cards_present(self):
+    def test_keeps_llm_text_when_cards_present(self):
         payload = {
             "success": True,
             "data": {"limite_credito": 5000.0},
@@ -85,9 +85,8 @@ class TestOutputGuard:
         ]
         cards = build_cards_from_tools(messages)
         text, violations = sanitize_llm_turn(messages, cards)
-        assert "R$" not in text
-        assert "5.000" not in text
-        assert violations[0]["type"] == "redundant_financial_in_text"
+        assert "R$ 5.000,00" in text
+        assert not violations
 
     def test_allows_conversational_without_numbers(self):
         messages = [
