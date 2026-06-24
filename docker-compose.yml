@@ -1,0 +1,57 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: banco-agil-postgres
+    environment:
+      POSTGRES_USER: banco
+      POSTGRES_PASSWORD: banco
+      POSTGRES_DB: banco_agil
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U banco -d banco_agil"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - banco-agil-net
+
+  redis:
+    image: redis/redis-stack-server:latest
+    container_name: banco-agil-redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - banco-agil-net
+
+  app:
+    build: .
+    container_name: banco-agil-app
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://banco:banco@postgres:5432/banco_agil
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - banco-agil-net
+
+networks:
+  banco-agil-net:
+    driver: bridge
+
+volumes:
+  postgres_data:
